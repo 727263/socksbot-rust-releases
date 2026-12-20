@@ -8,6 +8,12 @@
 
 后台升级源读取实例 `config.yaml` 的 `bot_releases.repo` / `bot_releases.ref`，默认应对准本仓库。
 
+## v0.4.54 宝塔项目升级
+
+从 v0.4.53 或更早版本首次升级时，如果后台提示已替换程序，请在宝塔「Go 项目管理 → socksbot → 服务状态」重启一次，再按 Ctrl + F5，确认当前版本为 v0.4.54。无需更改运行用户、启动命令或端口。
+
+从 v0.4.54 开始，后台升级会校验 SHA256、备份原程序、等待任务收尾并重新加载程序。新版就绪后版本页会自动刷新。仅需升级销售机器人。
+
 ## v0.4.53 精简版本管理
 
 移除版本页的 MTP 通知核对表，停止在通知队列中写入核对结果和发送程序版本。开通、续费和服务器切换通知仍显示以 `ee` 开头的十六进制密钥。仅需升级销售机器人。
@@ -48,4 +54,4 @@ curl -fsSL https://raw.githubusercontent.com/727263/socksbot-rust-releases/main/
 
 1. 在源码仓交叉编译：`.\tools\build-linux-amd64.ps1`，得到 `dist/socksbot-linux-amd64`
 2. 更新本仓库 `VERSION` 为 `x.y.z`
-3. GitHub Release 打 tag `vX.Y.Z`，上传附件 `socksbot-linux-amd64`
+3. 发布标签 `vX.Y.Z`，上传 `socksbot-linux-amd64` 和 `socksbot-linux-amd64.sha256`，确认下载和校验通过后再推送主分支的 `VERSION`。
