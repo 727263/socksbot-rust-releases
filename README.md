@@ -8,6 +8,10 @@
 
 后台升级源读取实例 `config.yaml` 的 `bot_releases.repo` / `bot_releases.ref`，默认应对准本仓库。
 
+## v0.4.58 修正节点升级提示文案
+
+修正管理后台节点升级确认弹窗中的发布库名称：S5=socks-node-agent-rs-releases / MTP=mtp-node-agent-releases / MTP-AD=mtp-node-agent-ad-releases，并同步更新示例配置注释。仅需升级销售机器人。
+
 ## v0.4.57 安全加固、可选 HTTPS 与后台主题
 
 加固后台登录限流与会话校验，支持固定节点和网关证书指纹；减少数据库锁等待和重复查询节点，密码校验移出异步运行时。后台采用 FerroOS 主题。升级前请确认 admin.jwt_secret 是至少 32 位的非占位密钥，否则新版无法启动。现有 http:// 节点和网关继续可用；https:// 默认校验证书，自签证书需在后台填写 SHA-256 指纹。首次启动会执行数据库迁移至 000038。
